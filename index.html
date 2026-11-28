@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>I am Aligned: AI Affirmations written for how you feel</title>
-  <meta name="description" content="Personalized affirmations written for how you feel right now, spoken over calm music, with check-ins through your day: morning, evening, and before you scroll. For Android.">
+  <meta name="description" content="Personalized affirmations written for how you feel right now, spoken over calm music, with check-ins through your day: morning, evening, and before you scroll. On Android, coming soon to iPhone.">
   <meta property="og:title" content="I am - Aligned">
   <meta property="og:description" content="Personalized affirmations for how you feel, morning, evening and all day.">
   <meta property="og:image" content="https://iamaligned.app/images/og.jpg">
@@ -56,6 +56,16 @@
     a.cta:hover { text-decoration: none; background: var(--bg-glow); }
     .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 34px; padding: 14px 26px; border-radius: 999px; border: 1px solid var(--accent); color: var(--text); font-weight: 500; font-size: 15px; background: var(--card); }
     .cta small { color: var(--text-3); font-weight: 400; }
+    .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
+    .stores .cta { margin-top: 0; }
+    .cta svg { width: 18px; height: 18px; flex: none; }
+    .cta.soon { border-color: var(--border); color: var(--text-3); background: transparent; cursor: default; }
+    .stores { align-items: flex-start; }
+    .badge { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; }
+    .badge img { display: block; width: auto; }
+    /* Google's badge carries its own clear space; Apple's doesn't, so it sits a little lower to line up */
+    .badge.soon { padding-top: 9px; }
+    .badge small { color: var(--text-3); font-size: 13px; }
     .tagline { margin-top: 18px; color: var(--text-3); font-size: 14px; letter-spacing: .04em; }
 
     /* Sections */
@@ -113,8 +123,12 @@
       <div class="name">I am - Aligned</div>
       <h1>Affirmations written<br><span>for how you feel.</span></h1>
       <p class="lede">Most affirmation apps give everyone the same cards. I am - Aligned writes yours, from how you feel and what's on your mind, and checks in with you through your day.</p>
-      <a class="cta" href="https://play.google.com/store/apps/details?id=co.halllabs.iamaligned&amp;utm_source=iamaligned.app&amp;utm_campaign=website">Get it on Google Play <small>Free for 3 days</small></a>
-      <p class="tagline">Protect your peace.</p>
+      <div class="stores">
+        <!-- Official badges, unaltered (Google's and Apple's badge guidelines). Link the App Store one at launch -->
+        <a class="badge" href="https://play.google.com/store/apps/details?id=co.halllabs.iamaligned&amp;utm_source=iamaligned.app&amp;utm_campaign=website"><img src="images/google-play-badge.png" alt="Get it on Google Play" height="58"></a>
+        <span class="badge soon"><img src="images/app-store-badge.svg" alt="Download on the App Store" height="40"><small>Coming soon</small></span>
+      </div>
+      <p class="tagline">Shift your vibration.</p>
     </div>
   </header>
 
@@ -155,7 +169,7 @@
         <p class="sub">Each check-in is a small moment to notice your thoughts and feelings, so you can shift your mindset one day at a time.</p>
         <ul class="ticks">
           <li>Morning and evening check-ins at the times you choose</li>
-          <li>Reminders every 1, 2, 3 or 4 hours that ask how you're feeling. Tap Good, Okay or Low right from the notification</li>
+          <li>Reminders every 1, 2, 3 or 4 hours, each with a short affirmation and a question about how you feel. Tap Good, Okay or Low right from the notification</li>
           <li>Built around what you're manifesting, your values and the people who matter, in your language: the Universe, God, Source, or plain psychology</li>
           <li>Seven natural voices and ambient music, with recent sessions saved for offline</li>
         </ul>
@@ -174,9 +188,30 @@
           <li>Notices only which app is opening, nothing on your screen</li>
           <li>Sessions fit the moment, like comparison on social or abundance on finance apps</li>
           <li>One check-in an hour at most, and off whenever you like</li>
+          <li>See how you felt reaching for the app, right after your check-in, and 15 minutes later</li>
         </ul>
       </div>
       <div class="phone"><img src="images/lock.jpg" alt="App Lock check-in" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="center">
+        <div class="eyebrow">Your practice, over time</div>
+        <h2>Small moments that add up</h2>
+      </div>
+      <div class="screens">
+        <div class="screen"><div class="phone"><img src="images/lotus.jpg" alt="The week as a lotus, five petals open" loading="lazy"></div><p>Watch your practice bloom</p></div>
+        <div class="screen"><div class="phone"><img src="images/history.jpg" alt="Your affirmations, a list of past sessions" loading="lazy"></div><p>Replay the ones that landed</p></div>
+        <div class="screen"><div class="phone"><img src="images/share.jpg" alt="Sharing an affirmation card on an ocean background" loading="lazy"></div><p>Share what lifts you</p></div>
+        <div class="screen"><div class="phone"><img src="images/pause.jpg" alt="How you felt before and after an App Lock check-in" loading="lazy"></div><p>See how you felt, before and after</p></div>
+      </div>
+      <div class="steps">
+        <div class="card"><h3>Your week as a lotus</h3><p>Each day you check in opens a petal. Seven days is full bloom. Missed days are never counted against you.</p></div>
+        <div class="card"><h3>Your affirmations</h3><p>Replay past sessions with their voice, any time, and heart the ones you want to keep.</p></div>
+        <div class="card"><h3>Share what lifts you</h3><p>Pick one card or all three, choose a nature background, then share it or save it to Photos.</p></div>
+      </div>
     </div>
   </section>
 
@@ -198,8 +233,12 @@
     <div class="wrap">
       <img class="glyph" src="images/glyph.png" alt="">
       <h2>Feel it first. Then watch it follow.</h2>
-      <a class="cta" href="https://play.google.com/store/apps/details?id=co.halllabs.iamaligned&amp;utm_source=iamaligned.app&amp;utm_campaign=website">Get it on Google Play <small>Android</small></a>
-      <p class="note">Try the yearly plan free for 3 days, then $39.99 a year, or $7.99 a month. Cancel anytime in Google Play.</p>
+      <div class="stores">
+        <!-- Official badges, unaltered (Google's and Apple's badge guidelines). Link the App Store one at launch -->
+        <a class="badge" href="https://play.google.com/store/apps/details?id=co.halllabs.iamaligned&amp;utm_source=iamaligned.app&amp;utm_campaign=website"><img src="images/google-play-badge.png" alt="Get it on Google Play" height="58"></a>
+        <span class="badge soon"><img src="images/app-store-badge.svg" alt="Download on the App Store" height="40"><small>Coming soon</small></span>
+      </div>
+      <p class="note">Try the yearly plan free for 3 days, then $39.99 a year, or $7.99 a month. Cancel anytime in your store's subscriptions.</p>
       <p class="note">I am - Aligned is a self-care practice, not therapy or medical advice. If you're in crisis, call or text 988 in the US, or contact your local emergency number.</p>
     </div>
   </section>
