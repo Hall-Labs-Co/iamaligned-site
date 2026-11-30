@@ -4,12 +4,67 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>I am Aligned: AI Affirmations written for how you feel</title>
-  <meta name="description" content="Personalized affirmations written for how you feel right now, spoken over calm music, with check-ins through your day: morning, evening, and before you scroll. On Android, coming soon to iPhone.">
+  <meta name="description" content="Personalized affirmations written for how you feel right now, spoken over calm music, with check-ins through your day: morning, evening, and before you scroll. On Android and iPhone.">
   <meta property="og:title" content="I am - Aligned">
   <meta property="og:description" content="Personalized affirmations for how you feel, morning, evening and all day.">
   <meta property="og:image" content="https://iamaligned.app/images/og.jpg">
   <meta property="og:url" content="https://iamaligned.app/">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://iamaligned.app/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MobileApplication",
+        "@id": "https://iamaligned.app/#app",
+        "name": "I am - Aligned",
+        "alternateName": "I am Aligned",
+        "url": "https://iamaligned.app/",
+        "description": "Personalized affirmations written for how you feel right now, spoken over calm music, with check-ins through your day and a pause before the apps you scroll.",
+        "applicationCategory": "HealthApplication",
+        "applicationSubCategory": "Affirmations and mindset",
+        "operatingSystem": "Android, iOS",
+        "image": "https://iamaligned.app/images/og.jpg",
+        "downloadUrl": ["https://play.google.com/store/apps/details?id=co.halllabs.iamaligned", "https://apps.apple.com/app/id6836795244"],
+        "installUrl": ["https://play.google.com/store/apps/details?id=co.halllabs.iamaligned", "https://apps.apple.com/app/id6836795244"],
+        "offers": [
+          { "@type": "Offer", "name": "Yearly, after a 3-day free trial", "price": "39.99", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Monthly", "price": "7.99", "priceCurrency": "USD" }
+        ],
+        "publisher": { "@id": "https://halllabs.co/#org" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://halllabs.co/#org",
+        "name": "Hall Labs LLC",
+        "url": "https://halllabs.co/",
+        "email": "info@halllabs.co",
+        "sameAs": ["https://www.instagram.com/iamaligned.app/", "https://www.tiktok.com/@iamaligned.app"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://iamaligned.app/#site",
+        "name": "I am - Aligned",
+        "url": "https://iamaligned.app/",
+        "publisher": { "@id": "https://halllabs.co/#org" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What is I am - Aligned?", "acceptedAnswer": { "@type": "Answer", "text": "An affirmation app that writes each session for you. You say how you feel and what's on your mind, and it gives you an \"I am\" affirmation, a short gratitude or visualization practice and a reflection, spoken in a calm voice over ambient music. It takes under a minute." } },
+          { "@type": "Question", "name": "How is it different from other affirmation apps?", "acceptedAnswer": { "@type": "Answer", "text": "Most affirmation apps show everyone the same pre-written cards. I am - Aligned writes yours in the moment, from your mood, the thought you share, what you're manifesting and the time of day, so nothing is pre-written." } },
+          { "@type": "Question", "name": "Can it help me stop doomscrolling?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. With App Lock you choose the apps that pull you into scrolling. When you open one, a short check-in comes first, at most once an hour. Afterwards you can still open the app or skip it, and you can see how you felt before and after." } },
+          { "@type": "Question", "name": "Does App Lock see what's on my screen?", "acceptedAnswer": { "@type": "Answer", "text": "No. It notices only which app is opening, nothing on your screen, and you can turn it off whenever you like." } },
+          { "@type": "Question", "name": "Is it free?", "acceptedAnswer": { "@type": "Answer", "text": "You can try the yearly plan free for 3 days, then it's $39.99 a year, or $7.99 a month. Cancel anytime in your store's subscriptions." } },
+          { "@type": "Question", "name": "Is it on iPhone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It's on iPhone through the App Store and on Android through Google Play." } },
+          { "@type": "Question", "name": "Do I need an account?", "acceptedAnswer": { "@type": "Answer", "text": "No. There's no account and no sign-up. Your setup answers and session history live on your phone, and there are no ads." } },
+          { "@type": "Question", "name": "Is it therapy?", "acceptedAnswer": { "@type": "Answer", "text": "No. I am - Aligned is a self-care practice, not therapy or medical advice. If you're in crisis, call or text 988 in the US, or contact your local emergency number." } }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,7 +119,7 @@
     .badge { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; }
     .badge img { display: block; width: auto; }
     /* Google's badge carries its own clear space; Apple's doesn't, so it sits a little lower to line up */
-    .badge.soon { padding-top: 9px; }
+    .badge.apple { padding-top: 9px; }
     .badge small { color: var(--text-3); font-size: 13px; }
     .tagline { margin-top: 18px; color: var(--text-3); font-size: 14px; letter-spacing: .04em; }
 
@@ -104,6 +159,15 @@
     .pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; }
     .pill { border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 999px; padding: 9px 18px; font-size: 14px; }
 
+    /* FAQ */
+    .faq { max-width: 720px; margin: 36px auto 0; text-align: left; }
+    .faq details { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 22px; margin-top: 10px; }
+    .faq summary { cursor: pointer; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--accent); font-weight: 300; font-size: 20px; line-height: 1; }
+    .faq details[open] summary::after { content: "\2212"; }
+    .faq p { color: var(--text-2); font-weight: 300; margin-top: 10px; }
+
     /* Closing */
     .closing { text-align: center; padding-bottom: 88px; }
     .closing .glyph { width: 72px; }
@@ -124,9 +188,9 @@
       <h1>Affirmations written<br><span>for how you feel.</span></h1>
       <p class="lede">Most affirmation apps give everyone the same cards. I am - Aligned writes yours, from how you feel and what's on your mind, and checks in with you through your day.</p>
       <div class="stores">
-        <!-- Official badges, unaltered (Google's and Apple's badge guidelines). Link the App Store one at launch -->
+        <!-- Official badges, unaltered (Google's and Apple's badge guidelines) -->
         <a class="badge" href="https://play.google.com/store/apps/details?id=co.halllabs.iamaligned&amp;utm_source=iamaligned.app&amp;utm_campaign=website"><img src="images/google-play-badge.png" alt="Get it on Google Play" height="58"></a>
-        <span class="badge soon"><img src="images/app-store-badge.svg" alt="Download on the App Store" height="40"><small>Coming soon</small></span>
+        <a class="badge apple" href="https://apps.apple.com/app/id6836795244"><img src="images/app-store-badge.svg" alt="Download on the App Store" height="40"></a>
       </div>
       <p class="tagline">Shift your vibration.</p>
     </div>
@@ -229,14 +293,31 @@
     </div>
   </section>
 
+  <section>
+    <div class="wrap center">
+      <div class="eyebrow">Questions</div>
+      <h2>Good to know</h2>
+      <div class="faq">
+        <details><summary>What is I am - Aligned?</summary><p>An affirmation app that writes each session for you. You say how you feel and what's on your mind, and it gives you an "I am" affirmation, a short gratitude or visualization practice and a reflection, spoken in a calm voice over ambient music. It takes under a minute.</p></details>
+        <details><summary>How is it different from other affirmation apps?</summary><p>Most affirmation apps show everyone the same pre-written cards. I am - Aligned writes yours in the moment, from your mood, the thought you share, what you're manifesting and the time of day, so nothing is pre-written.</p></details>
+        <details><summary>Can it help me stop doomscrolling?</summary><p>Yes. With App Lock you choose the apps that pull you into scrolling. When you open one, a short check-in comes first, at most once an hour. Afterwards you can still open the app or skip it, and you can see how you felt before and after.</p></details>
+        <details><summary>Does App Lock see what's on my screen?</summary><p>No. It notices only which app is opening, nothing on your screen, and you can turn it off whenever you like.</p></details>
+        <details><summary>Is it free?</summary><p>You can try the yearly plan free for 3 days, then it's $39.99 a year, or $7.99 a month. Cancel anytime in your store's subscriptions.</p></details>
+        <details><summary>Is it on iPhone?</summary><p>Yes. It's on iPhone through the App Store and on Android through Google Play.</p></details>
+        <details><summary>Do I need an account?</summary><p>No. There's no account and no sign-up. Your setup answers and session history live on your phone, and there are no ads.</p></details>
+        <details><summary>Is it therapy?</summary><p>No. I am - Aligned is a self-care practice, not therapy or medical advice. If you're in crisis, call or text 988 in the US, or contact your local emergency number.</p></details>
+      </div>
+    </div>
+  </section>
+
   <section class="closing">
     <div class="wrap">
       <img class="glyph" src="images/glyph.png" alt="">
       <h2>Feel it first. Then watch it follow.</h2>
       <div class="stores">
-        <!-- Official badges, unaltered (Google's and Apple's badge guidelines). Link the App Store one at launch -->
+        <!-- Official badges, unaltered (Google's and Apple's badge guidelines) -->
         <a class="badge" href="https://play.google.com/store/apps/details?id=co.halllabs.iamaligned&amp;utm_source=iamaligned.app&amp;utm_campaign=website"><img src="images/google-play-badge.png" alt="Get it on Google Play" height="58"></a>
-        <span class="badge soon"><img src="images/app-store-badge.svg" alt="Download on the App Store" height="40"><small>Coming soon</small></span>
+        <a class="badge apple" href="https://apps.apple.com/app/id6836795244"><img src="images/app-store-badge.svg" alt="Download on the App Store" height="40"></a>
       </div>
       <p class="note">Try the yearly plan free for 3 days, then $39.99 a year, or $7.99 a month. Cancel anytime in your store's subscriptions.</p>
       <p class="note">I am - Aligned is a self-care practice, not therapy or medical advice. If you're in crisis, call or text 988 in the US, or contact your local emergency number.</p>
