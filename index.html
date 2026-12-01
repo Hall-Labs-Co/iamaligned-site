@@ -336,5 +336,19 @@
     </div>
   </footer>
 
+  <script>
+    // Where the visitor came from (?ref=instagram in the Instagram bio, ?ref=tiktok in TikTok's) carries on to the
+    // store they choose, so each store's own reports show installs by source. Nothing is stored or sent anywhere else.
+    (function () {
+      var ref = (new URLSearchParams(location.search).get("ref") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
+      if (!ref) return;
+      document.querySelectorAll("a.badge").forEach(function (a) {
+        var url = new URL(a.href);
+        if (url.hostname === "play.google.com") url.searchParams.set("utm_source", ref);
+        else if (url.hostname === "apps.apple.com") url.searchParams.set("ct", ref);  // Apple also needs pt= once the app is live
+        a.href = url.toString();
+      });
+    })();
+  </script>
 </body>
 </html>
