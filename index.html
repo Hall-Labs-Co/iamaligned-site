@@ -121,6 +121,14 @@
     /* Google's badge carries its own clear space; Apple's doesn't, so it sits a little lower to line up */
     .badge.apple { padding-top: 9px; }
     .badge small { color: var(--text-3); font-size: 13px; }
+    /* On a phone, its own store's badge comes first and larger, the other smaller under it */
+    .stores.ios, .stores.android { flex-direction: column; align-items: center; gap: 14px; }
+    .stores.ios .badge.apple, .stores.android .badge:not(.apple) { order: -1; }
+    .stores.ios .badge.apple, .stores.android .badge.apple { padding-top: 0; }
+    .stores.ios .badge.apple img { height: 56px; }
+    .stores.ios .badge:not(.apple) img { height: 44px; }
+    .stores.android .badge:not(.apple) img { height: 78px; }
+    .stores.android .badge.apple img { height: 30px; }
     .tagline { margin-top: 18px; color: var(--text-3); font-size: 14px; letter-spacing: .04em; }
 
     /* Sections */
@@ -354,6 +362,12 @@
     // store they choose, so each store's own reports show installs by source. A tap on a store badge is counted in
     // Analytics (store_click, with the store and ref), so a visit can be followed to the store.
     (function () {
+      // iPadOS reports itself as a Mac, so a Mac with a touch screen is an iPad
+      var ua = navigator.userAgent;
+      var phone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "ios"
+        : /Android/.test(ua) ? "android" : "";
+      if (phone) document.querySelectorAll(".stores").forEach(function (s) { s.classList.add(phone); });
+
       var ref = (new URLSearchParams(location.search).get("ref") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
       document.querySelectorAll("a.badge").forEach(function (a) {
         a.addEventListener("click", function () {
