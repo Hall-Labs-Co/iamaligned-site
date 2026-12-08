@@ -178,6 +178,19 @@
     footer a { color: var(--text-2); }
     .note { color: var(--text-3); font-size: 13px; max-width: 640px; margin: 28px auto 0; }
   </style>
+  <!-- Google Analytics, without cookies: nothing is stored on the visitor's device, and no ad features -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRCZ4TC5DW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-YRCZ4TC5DW", {
+      client_storage: "none",
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      ref: (new URLSearchParams(location.search).get("ref") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30) || "none"
+    });
+  </script>
 </head>
 <body>
 
@@ -338,9 +351,15 @@
 
   <script>
     // Where the visitor came from (?ref=instagram in the Instagram bio, ?ref=tiktok in TikTok's) carries on to the
-    // store they choose, so each store's own reports show installs by source. Nothing is stored or sent anywhere else.
+    // store they choose, so each store's own reports show installs by source. A tap on a store badge is counted in
+    // Analytics (store_click, with the store and ref), so a visit can be followed to the store.
     (function () {
       var ref = (new URLSearchParams(location.search).get("ref") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
+      document.querySelectorAll("a.badge").forEach(function (a) {
+        a.addEventListener("click", function () {
+          gtag("event", "store_click", { store: a.classList.contains("apple") ? "apple" : "google", ref: ref || "none", transport_type: "beacon" });
+        });
+      });
       if (!ref) return;
       document.querySelectorAll("a.badge").forEach(function (a) {
         var url = new URL(a.href);
