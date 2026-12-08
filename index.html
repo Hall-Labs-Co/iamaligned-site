@@ -345,7 +345,12 @@
       document.querySelectorAll("a.badge").forEach(function (a) {
         var url = new URL(a.href);
         if (url.hostname === "play.google.com") url.searchParams.set("utm_source", ref);
-        else if (url.hostname === "apps.apple.com") url.searchParams.set("ct", ref);  // Apple also needs pt= once the app is live
+        else if (url.hostname === "apps.apple.com") {
+          // Apple counts ct only alongside our provider token (pt) and mt=8
+          url.searchParams.set("pt", "129828595");
+          url.searchParams.set("ct", ref);
+          url.searchParams.set("mt", "8");
+        }
         a.href = url.toString();
       });
     })();
