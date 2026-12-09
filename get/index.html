@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get I am - Aligned</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://iamaligned.app/">
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #1a1230; color: #e8e2f4;
+           font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Inter", sans-serif; text-align: center; }
+    a { color: #c9b6f2; }
+    p { margin: 8px 16px; }
+  </style>
+  <!-- Google Analytics, without cookies, as on the home page -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRCZ4TC5DW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-YRCZ4TC5DW", {
+      client_storage: "none",
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      send_page_view: false
+    });
+  </script>
+</head>
+<body>
+  <div>
+    <p>Opening the store…</p>
+    <p><a id="apple" href="https://apps.apple.com/app/id6836795244">App Store</a> · <a id="google" href="https://play.google.com/store/apps/details?id=co.halllabs.iamaligned">Google Play</a></p>
+  </div>
+  <script>
+    // One link for every bio and ad (iamaligned.app/get/?ref=tiktok): straight to the store for the phone it's
+    // opened on, carrying ref so each store's reports show installs by source (App Store Connect's Campaigns
+    // by ct, Play's by utm_source). A computer gets the home page. The tap is counted as store_click, as a
+    // badge tap on the home page is.
+    (function () {
+      var ref = (new URLSearchParams(location.search).get("ref") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30) || "none";
+      // iPadOS reports itself as a Mac, so a Mac with a touch screen is an iPad
+      var ua = navigator.userAgent;
+      var store = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "apple"
+        : /Android/.test(ua) ? "google" : "";
+
+      var apple = "https://apps.apple.com/app/id6836795244?pt=129828595&ct=" + ref + "&mt=8";
+      var google = "https://play.google.com/store/apps/details?id=co.halllabs.iamaligned&utm_source=" + ref + "&utm_medium=social&utm_campaign=get";
+      document.getElementById("apple").href = apple;
+      document.getElementById("google").href = google;
+
+      if (!store) { location.replace("/?ref=" + ref); return; }
+      var to = store === "apple" ? apple : google;
+      var gone = false;
+      function go() { if (!gone) { gone = true; location.replace(to); } }
+      gtag("event", "store_click", { store: store, ref: ref, transport_type: "beacon", event_callback: go });
+      // Don't keep them waiting if analytics is blocked or slow
+      setTimeout(go, 700);
+    })();
+  </script>
+</body>
+</html>

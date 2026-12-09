@@ -196,6 +196,10 @@
       client_storage: "none",
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
+      send_page_view: false
+    });
+    // The page view goes as its own event so it carries ref: set on config, ref never reached it
+    gtag("event", "page_view", {
       ref: (new URLSearchParams(location.search).get("ref") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30) || "none"
     });
   </script>
