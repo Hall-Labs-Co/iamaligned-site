@@ -1,0 +1,88 @@
+/* The guide pages (affirmations and practices): the home page's look, as a readable column */
+:root {
+  --bg: #F7F3EB;
+  --bg-glow: #EDE3F7;
+  --card: #FFFDF9;
+  --border: #E4DAEE;
+  --text: #2D1F4E;
+  --text-2: #6A5A8A;
+  --text-3: #9C92AE;
+  --accent: #6E50A8;
+  --gold: #B07D45;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+.top { padding: 22px 0; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text-2); font-size: 13px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+.brand img { width: 30px; height: auto; filter: saturate(1.4) brightness(.8); }
+.brand:hover { text-decoration: none; }
+.top nav a { font-size: 14px; color: var(--text-2); }
+
+.head { padding: 40px 0 8px; background: radial-gradient(ellipse 80% 70% at 50% 0%, var(--bg-glow), var(--bg) 70%); }
+.crumbs { font-size: 13px; color: var(--text-3); }
+.crumbs a { color: var(--text-3); }
+.eyebrow { color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-top: 18px; }
+h1 { font-size: clamp(32px, 6vw, 46px); font-weight: 300; letter-spacing: -.02em; line-height: 1.15; margin-top: 10px; }
+.lede { font-size: 19px; color: var(--text-2); font-weight: 300; margin-top: 18px; }
+.meta { font-size: 13px; color: var(--text-3); margin-top: 16px; }
+
+article { padding: 24px 0 40px; }
+article h2 { font-size: clamp(24px, 4vw, 30px); font-weight: 400; letter-spacing: -.01em; line-height: 1.25; margin-top: 48px; }
+article h3 { font-size: 18px; font-weight: 500; margin-top: 30px; }
+article p { margin-top: 14px; color: var(--text); font-weight: 300; font-size: 17px; }
+article p strong, article li strong { font-weight: 500; }
+article ul, article ol { margin: 14px 0 0 22px; font-weight: 300; font-size: 17px; }
+article li { margin-top: 8px; }
+article .cite { font-size: 13px; color: var(--text-3); vertical-align: super; }
+
+/* A set of affirmations to read slowly */
+.say { list-style: none; margin: 18px 0 0; display: grid; gap: 10px; }
+.say li { margin: 0; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; font-size: 17px; font-weight: 400; }
+
+.tip { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 12px; padding: 16px 20px; margin-top: 22px; }
+.tip p { margin-top: 6px; font-size: 16px; }
+.tip p:first-child { margin-top: 0; }
+
+/* The app, once per page */
+.app { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; margin-top: 48px; text-align: center; background-image: radial-gradient(ellipse 80% 80% at 50% 0%, var(--bg-glow), var(--card) 70%); }
+.app img.glyph { width: 56px; height: auto; filter: saturate(1.4) brightness(.8); }
+.app h2 { margin-top: 10px; font-size: 26px; }
+.app p { color: var(--text-2); margin: 12px auto 0; max-width: 520px; }
+.stores { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 12px; margin-top: 22px; }
+.badge img { display: block; width: auto; }
+.badge.apple { padding-top: 9px; }
+.app .small { font-size: 13px; color: var(--text-3); margin-top: 14px; }
+
+.faq details { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 20px; margin-top: 10px; }
+.faq summary { cursor: pointer; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--accent); font-weight: 300; font-size: 20px; line-height: 1; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { color: var(--text-2); margin-top: 8px; font-size: 16px; }
+
+.sources { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); }
+.sources h2 { font-size: 18px; font-weight: 500; margin-top: 0; }
+.sources ol { font-size: 14px; color: var(--text-2); }
+.sources li { margin-top: 6px; }
+
+.more { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 18px; }
+.more a { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; color: var(--text); }
+.more a:hover { text-decoration: none; border-color: var(--accent); }
+.more span { display: block; font-size: 14px; color: var(--text-2); font-weight: 300; margin-top: 4px; }
+
+.note { color: var(--text-3); font-size: 13px; margin-top: 28px; }
+footer { border-top: 1px solid var(--border); padding: 30px 0 40px; color: var(--text-3); font-size: 13px; margin-top: 40px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; align-items: center; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+footer a { color: var(--text-2); }
