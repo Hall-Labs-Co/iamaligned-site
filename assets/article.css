@@ -86,3 +86,15 @@ footer { border-top: 1px solid var(--border); padding: 30px 0 40px; color: var(-
 footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; align-items: center; }
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 footer a { color: var(--text-2); }
+
+/* A real session from the app, for the feeling the page is about */
+.example { border: 1px solid var(--border); border-radius: 20px; padding: 24px; margin-top: 48px; background: linear-gradient(180deg, #2D1F4E, #43307A); color: #F4EEFB; }
+.example .label { color: #E0B98A; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.example h2 { color: #fff; font-size: 24px; margin-top: 8px; }
+.example .told { margin-top: 12px; font-size: 15px; color: #CFC3E8; font-weight: 300; }
+.example .told q { font-style: italic; }
+.example dl { margin-top: 18px; display: grid; gap: 16px; }
+.example dt { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #B9A8DD; }
+.example dd { margin-top: 4px; font-size: 17px; line-height: 1.6; font-weight: 300; color: #fff; }
+.example dd.affirmation { font-size: 20px; font-weight: 400; }
+.example .fine { margin-top: 18px; font-size: 13px; color: #A99BC8; font-weight: 300; }
