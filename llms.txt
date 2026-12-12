@@ -3,7 +3,7 @@
 > An affirmation app that writes each session for how you feel right now. You check in with your mood and the thought on your mind, and it gives you an "I am" affirmation, a short gratitude or visualization practice and a reflection, spoken in a calm voice over ambient music, in under a minute. Made by Hall Labs LLC.
 
 - Platforms: iPhone (App Store) and Android (Google Play)
-- Price: yearly plan free for 3 days, then $39.99 a year, or $7.99 a month
+- Price: yearly plan free for 7 days, then $39.99 a year, or $7.99 a month
 - No ads, no account, no sign-up. Setup answers and session history stay on the phone
 - Self-care practice, not therapy or medical advice
 
