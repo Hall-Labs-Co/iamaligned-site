@@ -30,6 +30,7 @@
 - [Morning affirmations](https://iamaligned.app/affirmations/morning/): 40 morning affirmations and a 2-minute routine (gratitude, implementation intentions, process visualization)
 - [How to block Instagram on iPhone](https://iamaligned.app/guides/block-instagram-iphone/): Screen Time steps for iOS 27 (Time Allowances, Screen Time Schedule) and iOS 26 (App Limits, Downtime), a passcode so limits stick, locking or hiding the app, blocking instagram.com, and why a pause works better than a wall
 - [How to block Instagram on Android](https://iamaligned.app/guides/block-instagram-android/): Digital Wellbeing app timers, Focus mode, Bedtime mode with grayscale, a PIN so limits stick, disabling the app, and why a pause works better than a wall
+- [How to stop doomscrolling at night](https://iamaligned.app/guides/stop-doomscrolling-at-night/): why the scroll is hardest to stop at night (tiredness, bedtime procrastination, endless feeds), and 7 steps: phone out of reach, a phone bedtime on iPhone and Android, silenced notifications, grayscale, a wind-down routine, stopping on a cue, getting up if you can't sleep
 
 ## Links
 
