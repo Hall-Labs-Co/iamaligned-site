@@ -1,6 +1,6 @@
 # I am - Aligned
 
-> An affirmation app that writes each session for how you feel right now. You check in with your mood and the thought on your mind, and it gives you an "I am" affirmation, a short gratitude or visualization practice and a reflection, spoken in a calm voice over ambient music, in under a minute. Made by Hall Labs LLC.
+> A daily affirmation and gratitude ritual. It writes each affirmation session for how you feel right now. You check in with your mood and the thought on your mind, and it gives you an "I am" affirmation, a short gratitude or visualization practice and a reflection, spoken in a calm voice over ambient music, in under a minute. Made by Hall Labs LLC.
 
 - Platforms: iPhone (App Store) and Android (Google Play)
 - Price: yearly plan free for 7 days, then $39.99 a year, or $7.99 a month
@@ -10,6 +10,7 @@
 ## Features
 
 - Personalized sessions: written in the moment from mood, the thought shared, what the person is manifesting, their values and the time of day. Nothing is pre-written
+- Gratitude practice: say "I am so grateful for… because… Thank you, thank you, thank you" out loud, for something you have or something you're calling in, and the words light up as you speak. Keep it or release it; five a day fill today's bud, and kept ones shape later sessions. Speech is recognized on the phone and never recorded; typing works too
 - Check-ins through the day: morning and evening at chosen times, plus optional reminders every 1 to 4 hours. Each reminder carries a short affirmation, and you can answer Good, Okay or Low from the notification
 - App Lock: pick the apps that pull you into doomscrolling; opening one starts a short check-in first (at most once an hour), then you can open the app or skip it. It notices only which app is opening, nothing on screen
 - Spiritual language of your choice: the Universe, God, Source, or plain psychology
