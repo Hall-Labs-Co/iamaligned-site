@@ -55,6 +55,31 @@
       gtag("event", "store_click", { store: store, ref: ref, transport_type: "beacon", event_callback: go });
       // Don't keep them waiting if analytics is blocked or slow
       setTimeout(go, 700);
+
+      // What happened after the redirect, since the stores' own reports are days late. When the store app
+      // opens, this page stays loaded behind it and only goes hidden (store_open). When the store opens as a
+      // web page instead, this page is replaced, and pagehide comes first (store_web). If they come back to
+      // this page later, they looked and didn't install (store_return, with how long they were gone).
+      var navigated = false, hiddenAt = null, returned = false;
+      function log(name, extra) {
+        var p = { store: store, ref: ref, transport_type: "beacon" };
+        for (var k in extra) p[k] = extra[k];
+        gtag("event", name, p);
+      }
+      addEventListener("pagehide", function () {
+        if (gone && !navigated) { navigated = true; log("store_web"); }
+      });
+      document.addEventListener("visibilitychange", function () {
+        if (!gone || navigated) return;
+        if (document.visibilityState === "hidden" && hiddenAt === null) {
+          hiddenAt = Date.now();
+          log("store_open");
+        } else if (document.visibilityState === "visible" && hiddenAt !== null && !returned) {
+          returned = true;
+          var s = (Date.now() - hiddenAt) / 1000;
+          log("store_return", { dwell: s < 10 ? "under 10s" : s < 30 ? "10-30s" : s < 60 ? "30-60s" : s < 180 ? "1-3m" : "over 3m" });
+        }
+      });
     })();
   </script>
 </body>
