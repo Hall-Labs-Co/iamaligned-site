@@ -42,40 +42,67 @@
       var ua = navigator.userAgent;
       var store = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "apple"
         : /Android/.test(ua) ? "google" : "";
+      // Whose browser this is: an app's own (Facebook, Instagram, TikTok, another app) or the phone's
+      var where = /FBAN|FBAV|FB_IAB/.test(ua) ? "facebook" : /Instagram/.test(ua) ? "instagram"
+        : /musical_ly|BytedanceWebview|TikTok|trill_/i.test(ua) ? "tiktok"
+        : /; wv\)|CriOS|FxiOS|GSA\//.test(ua) ? "other_app" : "browser";
 
       var apple = "https://apps.apple.com/app/id6836795244?pt=129828595&ct=" + ref + "&mt=8";
-      var google = "https://play.google.com/store/apps/details?id=co.halllabs.iamaligned&utm_source=" + ref + "&utm_medium=social&utm_campaign=get";
+      var utm = "utm_source=" + ref + "&utm_medium=social&utm_campaign=get";
+      var google = "https://play.google.com/store/apps/details?id=co.halllabs.iamaligned&" + utm;
       document.getElementById("apple").href = apple;
       document.getElementById("google").href = google;
 
       if (!store) { location.replace("/?ref=" + ref); return; }
-      var to = store === "apple" ? apple : google;
-      var gone = false;
-      function go() { if (!gone) { gone = true; location.replace(to); } }
-      gtag("event", "store_click", { store: store, ref: ref, transport_type: "beacon", event_callback: go });
-      // Don't keep them waiting if analytics is blocked or slow
-      setTimeout(go, 700);
 
-      // What happened after the redirect, since the stores' own reports are days late. When the store app
-      // opens, this page stays loaded behind it and only goes hidden (store_open). When the store opens as a
-      // web page instead, this page is replaced, and pagehide comes first (store_web). If they come back to
-      // this page later, they looked and didn't install (store_return, with how long they were gone).
-      var navigated = false, hiddenAt = null, returned = false;
+      // Facebook's and Instagram's browsers on Android load the Play web page in place, so there we ask for
+      // the Play Store app directly (market://, carrying the same utm as the install referrer). Everywhere else
+      // the https link already opens the store app. If the store app hasn't taken over 1.5 seconds later, the
+      // web page is the fallback.
+      var mode = store === "google" && (where === "facebook" || where === "instagram") ? "market" : "web";
+      var to = store === "apple" ? apple
+        : mode === "market" ? "market://details?id=co.halllabs.iamaligned&referrer=" + encodeURIComponent(utm) : google;
+
+      // What happened next, since the stores' own reports are days late and hide the source at our volume:
+      //   store_open    the store app took over (this page went hidden behind it)
+      //   store_web     this page was replaced by the store's web page in the same browser
+      //   store_fallback  nothing took over in time, so we sent them to the web page
+      //   store_return  they came back to this page without installing, with how long they were gone (dwell)
+      // Each carries store, ref, where (whose browser) and mode (how we sent them).
+      var gone = false, sentAt = 0, hiddenAt = null, ended = false;
       function log(name, extra) {
-        var p = { store: store, ref: ref, transport_type: "beacon" };
+        var p = { store: store, ref: ref, where: where, mode: mode, transport_type: "beacon" };
         for (var k in extra) p[k] = extra[k];
         gtag("event", name, p);
       }
+      function go() {
+        if (gone) return;
+        gone = true; sentAt = Date.now();
+        location.replace(to);
+        if (mode === "market") setTimeout(function () {
+          if (hiddenAt === null && !ended && document.visibilityState === "visible") {
+            mode = "web"; log("store_fallback"); location.replace(google);
+          }
+        }, 1500);
+      }
+      gtag("event", "store_click", { store: store, ref: ref, where: where, mode: mode, transport_type: "beacon", event_callback: go });
+      // Don't keep them waiting if analytics is blocked or slow
+      setTimeout(go, 700);
+
+      // Leaving while still on screen is the browser loading another page here. Leaving after going hidden is
+      // the browser closing behind the store app, which store_open already counted.
       addEventListener("pagehide", function () {
-        if (gone && !navigated) { navigated = true; log("store_web"); }
+        if (!gone || ended) return;
+        ended = true;
+        if (hiddenAt === null && document.visibilityState === "visible") log("store_web");
       });
       document.addEventListener("visibilitychange", function () {
-        if (!gone || navigated) return;
+        if (!gone || ended) return;
         if (document.visibilityState === "hidden" && hiddenAt === null) {
           hiddenAt = Date.now();
           log("store_open");
-        } else if (document.visibilityState === "visible" && hiddenAt !== null && !returned) {
-          returned = true;
+        } else if (document.visibilityState === "visible" && hiddenAt !== null) {
+          ended = true;
           var s = (Date.now() - hiddenAt) / 1000;
           log("store_return", { dwell: s < 10 ? "under 10s" : s < 30 ? "10-30s" : s < 60 ? "30-60s" : s < 180 ? "1-3m" : "over 3m" });
         }
