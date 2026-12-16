@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get I am - Aligned (test)</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://iamaligned.app/">
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #1a1230; color: #e8e2f4;
+           font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Inter", sans-serif; text-align: center; }
+    a { color: #c9b6f2; }
+    p { margin: 8px 16px; }
+  </style>
+  <!-- Google Analytics, without cookies, as on the home page -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRCZ4TC5DW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-YRCZ4TC5DW", {
+      client_storage: "none",
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      send_page_view: false
+    });
+  </script>
+</head>
+<body>
+  <div>
+    <p>Opening the store…</p>
+    <p><a id="apple" href="https://apps.apple.com/app/id6836795244">App Store</a> · <a id="google" href="https://play.google.com/store/apps/details?id=co.halllabs.iamaligned">Google Play</a></p>
+  </div>
+  <script>
+    // One link for every bio and ad (iamaligned.app/get/?ref=tiktok): straight to the store for the phone it's
+    // opened on, carrying ref so each store's reports show installs by source (App Store Connect's Campaigns
+    // by ct, Play's by utm_source). A computer gets the home page. The tap is counted as store_click, as a
+    // badge tap on the home page is.
+    (function () {
+      var ref = (new URLSearchParams(location.search).get("ref") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30) || "none";
+      // iPadOS reports itself as a Mac, so a Mac with a touch screen is an iPad
+      var ua = navigator.userAgent;
+      var store = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "apple"
+        : /Android/.test(ua) ? "google" : "";
+      // Whose browser this is: an app's own (Facebook, Instagram, TikTok, another app) or the phone's
+      var where = /FBAN|FBAV|FB_IAB/.test(ua) ? "facebook" : /Instagram/.test(ua) ? "instagram"
+        : /musical_ly|BytedanceWebview|TikTok|trill_/i.test(ua) ? "tiktok"
+        : /; wv\)|CriOS|FxiOS|GSA\//.test(ua) ? "other_app" : "browser";
+
+      var apple = "https://apps.apple.com/app/id6836795244?pt=129828595&ct=" + ref + "&mt=8";
+      var utm = "utm_source=" + ref + "&utm_medium=social&utm_campaign=get";
+      var google = "https://play.google.com/store/apps/details?id=co.halllabs.iamaligned&" + utm;
+      document.getElementById("apple").href = apple;
+      document.getElementById("google").href = google;
+
+      if (!store) { location.replace("/?ref=" + ref); return; }
+
+      // Facebook's and Instagram's browsers on Android load the Play web page in place, so there we ask for
+      // the Play Store app directly (market://, carrying the same utm as the install referrer). Everywhere else
+      // the https link already opens the store app. If the store app hasn't taken over 1.5 seconds later, the
+      // web page is the fallback.
+      var mode = store === "google" && (where === "facebook" || where === "instagram") ? "market" : "web";
+      var to = store === "apple" ? apple
+        : mode === "market" ? "market://details?id=co.halllabs.iamaligned&referrer=" + encodeURIComponent(utm) : google;
+
+      // What happened next, since the stores' own reports are days late and hide the source at our volume:
+      //   store_open    the store app took over (this page went hidden behind it)
+      //   store_web     this page was replaced by the store's web page in the same browser
+      //   store_fallback  nothing took over in time, so we sent them to the web page
+      //   store_return  they came back to this page without installing, with how long they were gone (dwell)
+      // Each carries store, ref, where (whose browser) and mode (how we sent them).
+      var gone = false, sentAt = 0, hiddenAt = null, ended = false;
+      function log(name, extra) {
+        var p = { store: store, ref: ref, where: where, mode: mode, transport_type: "beacon" };
+        for (var k in extra) p[k] = extra[k];
+        gtag("event", name, p);
+      }
+      function go() {
+        if (gone) return;
+        gone = true; sentAt = Date.now();
+        location.replace(to);
+        if (mode === "market") setTimeout(function () {
+          if (hiddenAt === null && !ended && document.visibilityState === "visible") {
+            mode = "web"; log("store_fallback"); location.replace(google);
+          }
+        }, 1500);
+      }
+      gtag("event", "store_click", { store: store, ref: ref, where: where, mode: mode, transport_type: "beacon", event_callback: go });
+      // Don't keep them waiting if analytics is blocked or slow
+      setTimeout(go, 700);
+
+      // Leaving while still on screen is the browser loading another page here. Leaving after going hidden is
+      // the browser closing behind the store app, which store_open already counted.
+      addEventListener("pagehide", function () {
+        if (!gone || ended) return;
+        ended = true;
+        if (hiddenAt === null && document.visibilityState === "visible") log("store_web");
+      });
+      document.addEventListener("visibilitychange", function () {
+        if (!gone || ended) return;
+        if (document.visibilityState === "hidden" && hiddenAt === null) {
+          hiddenAt = Date.now();
+          log("store_open");
+        } else if (document.visibilityState === "visible" && hiddenAt !== null) {
+          ended = true;
+          var s = (Date.now() - hiddenAt) / 1000;
+          log("store_return", { dwell: s < 10 ? "under 10s" : s < 30 ? "10-30s" : s < 60 ? "30-60s" : s < 180 ? "1-3m" : "over 3m" });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
